@@ -88,6 +88,16 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/dashboard/blog/{blogPost}/edit', [BlogAdminController::class, 'edit'])->name('dashboard.blog.edit');
     Route::put('/dashboard/blog/{blogPost}', [BlogAdminController::class, 'update'])->name('dashboard.blog.update');
     Route::delete('/dashboard/blog/{blogPost}', [BlogAdminController::class, 'destroy'])->name('dashboard.blog.destroy');
+
+    // ====================
+    // ROUTE GALERI (Admin)
+    // ====================
+    Route::get('/dashboard/galeri', [GaleriController::class, 'adminIndex'])->name('dashboard.galeri.index');
+    Route::get('/dashboard/galeri/create', [GaleriController::class, 'create'])->name('dashboard.galeri.create');
+    Route::post('/dashboard/galeri', [GaleriController::class, 'store'])->name('dashboard.galeri.store');
+    Route::get('/dashboard/galeri/{galeri}/edit', [GaleriController::class, 'edit'])->name('dashboard.galeri.edit');
+    Route::put('/dashboard/galeri/{galeri}', [GaleriController::class, 'update'])->name('dashboard.galeri.update');
+    Route::delete('/dashboard/galeri/{galeri}', [GaleriController::class, 'destroy'])->name('dashboard.galeri.destroy');
 });
 
 // ====================
@@ -100,11 +110,9 @@ Route::middleware('auth')->group(function () {
 });
 
 // ====================
-// ROUTE GALERI
+// ROUTE GALERI (Publik)
 // ====================
 Route::get('/galeri', [GaleriController::class, 'index'])->name('galeri.index');
-Route::get('/galeri/create', [GaleriController::class, 'create'])->name('galeri.create');
-Route::post('/galeri', [GaleriController::class, 'store'])->name('galeri.store');
 
 // ====================
 // ROUTE STUDENT
