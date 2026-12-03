@@ -8,6 +8,8 @@
 
 @section('content')
     <div class="ppdb-landing">
+
+        {{-- Bagian Utama --}}
         <header class="ppdb-hero" id="atas">
             <div class="ppdb-shell">
                 <div class="ppdb-hero-grid">
@@ -56,6 +58,7 @@
             </div>
         </header>
 
+        {{-- Menu Navigasi --}}
         <nav class="ppdb-shell ppdb-jump" aria-label="Navigasi halaman SPMB">
             <a href="#jurusan">Program</a>
             <a href="#keunggulan">Keunggulan</a>
@@ -64,6 +67,7 @@
             <a href="#kontak">Kontak</a>
         </nav>
 
+        {{-- Program Keahlian --}}
         <section class="ppdb-section" id="jurusan">
             <div class="ppdb-shell">
                 <div class="ppdb-section-head">
@@ -121,6 +125,7 @@
             </div>
         </section>
 
+        {{-- Program Keunggulan --}}
         <section class="ppdb-section ppdb-band" id="keunggulan">
             <div class="ppdb-shell">
                 <div class="ppdb-section-head">
@@ -155,6 +160,7 @@
             </div>
         </section>
 
+        {{-- Alur Pendaftaran --}}
         <section class="ppdb-section" id="alur">
             <div class="ppdb-shell">
                 <div class="ppdb-section-head">
