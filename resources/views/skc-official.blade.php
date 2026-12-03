@@ -10,6 +10,7 @@
     {{-- Local Style --}}
     <link rel="stylesheet" href="{{ asset('css/navbarstyle.css') }}">
     <link rel="stylesheet" href="{{ asset('css/skcofficialstyle.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/partner-carousel.css') }}">
 
     {{-- style css bootstrap --}}
     <link href="{{ asset('dist/css/bootstrap.min.css') }}" rel="stylesheet">
@@ -96,7 +97,6 @@
                     </div>
                 </div>
             </section>
-
         </section>
 
         <section class="video-profile">
@@ -158,6 +158,163 @@
                     </path>
                 </svg>
             </div> --}}
+        </section>
+
+        {{-- Berita Terbaru dari halaman berita --}}
+        <section class="blog-section py-5">
+            <div class="container">
+                <div class="blog-section-heading">
+                    <span class="blog-section-eyebrow">Berita Sekolah</span>
+                    <h2>Berita Terbaru</h2>
+                    <p>Ikuti informasi dan kegiatan terbaru dari SMK Kesehatan Cianjur</p>
+                </div>
+
+                @if ($latestPost)
+                    <article class="blog-highlight-card">
+                        <div class="blog-highlight-media">
+                            @if ($latestPost->gambar_sampul)
+                                <img
+                                    src="{{ \Illuminate\Support\Facades\Storage::url($latestPost->gambar_sampul) }}"
+                                    alt="{{ $latestPost->judul }}"
+                                >
+                            @else
+                                <div class="blog-highlight-placeholder">
+                                    <img src="{{ asset('pic/LOGO_SKC.png') }}" alt="SMK Kesehatan Cianjur">
+                                </div>
+                            @endif
+                        </div>
+
+                        <div class="blog-highlight-body">
+                            <span class="blog-highlight-date">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                    viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                                    <path d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5zM1 4v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V4H1z"/>
+                                </svg>
+                                {{ $latestPost->published_at?->locale('id')->translatedFormat('d F Y') }}
+                            </span>
+
+                            <h3 class="blog-highlight-title">{{ $latestPost->judul }}</h3>
+
+                            <p class="blog-highlight-excerpt">
+                                {{ \Illuminate\Support\Str::limit(strip_tags($latestPost->konten), 200) }}
+                            </p>
+
+                            <div class="blog-highlight-actions">
+                                <a href="{{ route('blog.show', $latestPost->slug) }}" class="btn-blog-primary">
+                                    Baca Selengkapnya
+                                </a>
+                                <a href="{{ route('blog.index') }}" class="btn-blog-outline">
+                                    Lihat Semua Berita
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                @else
+                    <p class="blog-section-empty">Belum ada artikel yang dipublikasikan.</p>
+                @endif
+            </div>
+        </section>
+
+        {{-- Galeri Kegiatan --}}
+        <section class="galeri-section py-5">
+            <div class="container">
+                <div class="galeri-section-heading">
+                    <span class="galeri-section-eyebrow">Galeri Kegiatan</span>
+                    <h2>Kegiatan Kami</h2>
+                    <p>Momen kegiatan dan prestasi SMK Kesehatan Cianjur</p>
+                </div>
+
+                @if ($latestGaleri->isEmpty())
+                    <p class="galeri-section-empty">Belum ada foto di galeri.</p>
+                @else
+                    <div class="row g-4 justify-content-center">
+                        @foreach ($latestGaleri as $item)
+                            <div class="col-sm-6 col-lg-4">
+                                @include('partials.galeri-card', ['item' => $item])
+                            </div>
+                        @endforeach
+                    </div>
+
+                    <div class="galeri-section-actions">
+                        <a href="{{ route('galeri.index') }}" class="btn-galeri">
+                            Lihat Semua Galeri
+                        </a>
+                    </div>
+                @endif
+            </div>
+        </section>
+
+        {{-- Logo-logo Mitra Kerjasama --}}
+        <section class="partner-section py-5">
+            <div class="container">
+                <div class="text-center mb-4">
+                    <h3>Mitra Kerjasama Kami</h3>
+                    <p class="text-muted">
+                        Bersama mitra terpercaya untuk berkembang
+                    </p>
+                </div>
+                <div class="logo-carousel">
+                    <div class="logo-track">
+                        <!-- Logo Original -->
+                        <div class="logo-item">
+                            <img src="{{ asset('pic/Logo/AsuransiUmumBUMIDA.png') }}" alt="Logo Asuransi Umum BUMIDA">
+                        </div>
+                        <div class="logo-item">
+                            <img src="{{ asset('pic/Logo/BPBD.png') }}" alt="Logo BPBD">
+                        </div>
+                        <div class="logo-item">
+                            <img src="{{ asset('pic/Logo/KimiaFarma.svg') }}" alt="Logo Kimia Farma">
+                        </div>
+                        <div class="logo-item">
+                            <img src="{{ asset('pic/Logo/KodimCianjur.png') }}" alt="Logo Kodim Cianjur">
+                        </div>
+                        <div class="logo-item">
+                            <img src="{{ asset('pic/Logo/PrimaHigienaSarana.png') }}" alt="Logo Prima Higiena Sarana">
+                        </div>
+                        <div class="logo-item">
+                            <img src="{{ asset('pic/Logo/RSBhayangkaraCianjur.png') }}" alt="Logo RS Bhayangkara">
+                        </div>
+                        <div class="logo-item">
+                            <img src="{{ asset('pic/Logo/RSEdelweiss.png') }}" alt="Logo RS Edelweiss">
+                        </div>
+                        <div class="logo-item">
+                            <img src="{{ asset('pic/Logo/RSUDCimacan.png') }}" alt="Logo RSUD Cimacan">
+                        </div>
+                        <div class="logo-item">
+                            <img src="{{ asset('pic/Logo/RSUDSayangCianjur.png') }}" alt="Logo RSUD Sayang Cianjur">
+                        </div>
+
+                        <!-- Duplikasi Logo untuk Infinite Loop -->
+                        <div class="logo-item">
+                            <img src="{{ asset('pic/Logo/AsuransiUmumBUMIDA.png') }}" alt="Logo Asuransi Umum BUMIDA">
+                        </div>
+                        <div class="logo-item">
+                            <img src="{{ asset('pic/Logo/BPBD.png') }}" alt="Logo BPBD">
+                        </div>
+                        <div class="logo-item">
+                            <img src="{{ asset('pic/Logo/KimiaFarma.svg') }}" alt="Logo Kimia Farma">
+                        </div>
+                        <div class="logo-item">
+                            <img src="{{ asset('pic/Logo/KodimCianjur.png') }}" alt="Logo Kodim Cianjur">
+                        </div>
+                        <div class="logo-item">
+                            <img src="{{ asset('pic/Logo/PrimaHigienaSarana.png') }}" alt="Logo Prima Higiena Sarana">
+                        </div>
+                        <div class="logo-item">
+                            <img src="{{ asset('pic/Logo/RSBhayangkaraCianjur.png') }}" alt="Logo RS Bhayangkara">
+                        </div>
+                        <div class="logo-item">
+                            <img src="{{ asset('pic/Logo/RSEdelweiss.png') }}" alt="Logo RS Edelweiss">
+                        </div>
+                        <div class="logo-item">
+                            <img src="{{ asset('pic/Logo/RSUDCimacan.png') }}" alt="Logo RSUD Cimacan">
+                        </div>
+                        <div class="logo-item">
+                            <img src="{{ asset('pic/Logo/RSUDSayangCianjur.png') }}" alt="Logo RSUD Sayang Cianjur">
+                        </div>
+                    </div>
+                </div>
+            </div>
         </section>
 
         @include('layout.footer2')

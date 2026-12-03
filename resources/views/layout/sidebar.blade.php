@@ -69,7 +69,7 @@
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a href="/dashboard/uploads" class="nav-link">
+                    <a href="{{ route('dashboard.galeri.create') }}" class="nav-link {{ request()->is('dashboard/galeri*', 'dashboard/uploads') ? 'active' : '' }}">
                         <i class="nav-icon fas fa-images"></i>
                         <p>
                             Galeri

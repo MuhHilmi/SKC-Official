@@ -87,7 +87,7 @@
     font: 500 0.78rem/1 var(--mono);
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--muted);
+    /* color: var(--muted); */
 }
 
 /* Tombol */
@@ -117,29 +117,44 @@
 
 /* ===== Hero (efek kaca) ===== */
 .ppdb-hero {
-    background: linear-gradient(
-        135deg,
-        rgba(255, 255, 255, 0.82) 0%,
-        rgba(255, 255, 255, 0.42) 48%,
-        rgba(255, 255, 255, 0.66) 100%
-    );
-    -webkit-backdrop-filter: blur(22px) saturate(130%);
-    backdrop-filter: blur(22px) saturate(130%);
-    border: 1px solid rgba(255, 255, 255, 0.95);
-    box-shadow:
-        0 24px 60px rgba(0, 0, 0, 0.16),
-        inset 0 1px 0 rgba(255, 255, 255, 1),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.4);
-    color: var(--fg);
+    position: relative;
+    overflow: hidden;
+
+    /* Background gambar dan overlay */
+    background:
+        linear-gradient(
+            90deg,
+            rgba(5, 25, 40, 0.88) 0%,
+            rgba(5, 25, 40, 0.72) 55%,
+            rgba(5, 25, 40, 0.45) 100%
+        ),
+        /* url("{{ asset('pic/background-ppdb.jpg') }}"); */
+        url("https://picsum.photos/200");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.2);
+
+    color: #ffffff;
     padding: clamp(1.6rem, 4vw, 3rem);
     border-radius: 20px;
+}
+
+/* Warna teks hero */
+.ppdb-hero h1,
+.ppdb-hero .ppdb-eyebrow,
+.ppdb-hero .ppdb-lead {
+    color: #ffffff;
 }
 
 .ppdb-hero h1 {
     font-size: clamp(2.2rem, 6vw, 4rem);
     font-weight: 800;
     margin-top: 0.9rem;
-    color: var(--fg);
+    /* color: var(--fg); */
 }
 
 .ppdb-hero h1 em {
@@ -154,10 +169,6 @@
     grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
     gap: clamp(1.5rem, 4vw, 2.5rem);
     align-items: center;
-}
-
-.ppdb-hero .ppdb-eyebrow {
-    color: #4a4a4a;
 }
 
 .ppdb-lead {

@@ -9,12 +9,21 @@ use Illuminate\Support\Facades\Storage;
 class GaleriController extends Controller
 {
     /**
-     * Display a listing of the resource.
+     * Display a listing of the resource for frontend (publik).
      */
     public function index()
     {
         $galeri = Galeri::all();
         return view('galeri', compact('galeri'));
+    }
+
+    /**
+     * Display a listing of the resource for admin dashboard.
+     */
+    public function adminIndex()
+    {
+        $galeri = Galeri::latest()->paginate(10);
+        return view('dashboard.galeri.index', compact('galeri'));
     }
 
     /**
@@ -38,16 +47,13 @@ class GaleriController extends Controller
 
         $path = $request->file('gambar')->store('galeri', 'public');
 
-        // dd($request->all());
         Galeri::create([
             'gambar' => $path,
             'deskripsi' => $request->deskripsi,
             'link' => $request->link,
-            'created_at' => now(),
-            'updated_at' => now(),
         ]);
 
-        return redirect()->route('galeri.index')
+        return redirect()->route('dashboard.galeri.index')
             ->with('success', 'Gambar berhasil diupload');
     }
 
@@ -64,7 +70,8 @@ class GaleriController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        $galeri = Galeri::findOrFail($id);
+        return view('dashboard.galeri.edit', compact('galeri'));
     }
 
     /**
@@ -72,7 +79,28 @@ class GaleriController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $galeri = Galeri::findOrFail($id);
+
+        $request->validate([
+            'gambar' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:5120',
+            'deskripsi' => 'required',
+            'link' => 'required',
+        ]);
+
+        // Hapus gambar lama jika diupload gambar baru
+        if ($request->hasFile('gambar')) {
+            if ($galeri->gambar) {
+                Storage::disk('public')->delete($galeri->gambar);
+            }
+            $galeri->gambar = $request->file('gambar')->store('galeri', 'public');
+        }
+
+        $galeri->deskripsi = $request->deskripsi;
+        $galeri->link = $request->link;
+        $galeri->save();
+
+        return redirect()->route('dashboard.galeri.index')
+            ->with('success', 'Gambar berhasil diperbarui');
     }
 
     /**
@@ -80,6 +108,16 @@ class GaleriController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $galeri = Galeri::findOrFail($id);
+
+        // Hapus file gambar dari storage
+        if ($galeri->gambar) {
+            Storage::disk('public')->delete($galeri->gambar);
+        }
+
+        $galeri->delete();
+
+        return redirect()->route('dashboard.galeri.index')
+            ->with('success', 'Gambar berhasil dihapus');
     }
 }
