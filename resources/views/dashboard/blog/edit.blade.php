@@ -52,6 +52,35 @@
                                     </small>
                                 </div>
                                 <div class="mb-3">
+                                    <label class="form-label">Galeri Foto</label>
+                                    @if ($post->images->isNotEmpty())
+                                        <div class="d-flex flex-wrap gap-3 mb-3">
+                                            @foreach ($post->images as $image)
+                                                <div class="text-center" style="width: 150px;">
+                                                    <img src="{{ \Illuminate\Support\Facades\Storage::url($image->path) }}"
+                                                        alt="Foto galeri" class="img-thumbnail mb-1"
+                                                        style="height: 110px; width: 100%; object-fit: cover;">
+                                                    <div class="form-check">
+                                                        <input class="form-check-input" type="checkbox"
+                                                            name="hapus_galeri[]" id="hapus-galeri-{{ $image->id }}"
+                                                            value="{{ $image->id }}">
+                                                        <label class="form-check-label small" for="hapus-galeri-{{ $image->id }}">
+                                                            Hapus
+                                                        </label>
+                                                    </div>
+                                                </div>
+                                            @endforeach
+                                        </div>
+                                    @else
+                                        <p class="text-muted">Belum ada foto galeri.</p>
+                                    @endif
+                                    <label for="galeri" class="form-label">Tambah Foto Galeri</label>
+                                    <input type="file" name="galeri[]" id="galeri" class="form-control" accept="image/*" multiple>
+                                    <small class="text-muted">
+                                        Bisa pilih lebih dari satu foto. Maks 2MB per foto.
+                                    </small>
+                                </div>
+                                <div class="mb-3">
                                     <label class="form-label">Kategori</label>
                                     @if ($categories->isNotEmpty())
                                         <div class="mb-2">

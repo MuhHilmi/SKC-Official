@@ -14,7 +14,7 @@ class BlogController extends Controller
         $categorySlug = $request->query('kategori');
 
         $posts = BlogPost::published()
-            ->with(['author', 'categories'])
+            ->with(['author', 'categories', 'images'])
             ->search($keyword)
             ->when($categorySlug, function ($query, $categorySlug) {
                 $query->whereHas('categories', function ($q) use ($categorySlug) {
@@ -36,7 +36,7 @@ class BlogController extends Controller
     public function show(string $slug)
     {
         $post = BlogPost::published()
-            ->with(['author', 'categories'])
+            ->with(['author', 'categories', 'images'])
             ->where('slug', $slug)
             ->firstOrFail();
 

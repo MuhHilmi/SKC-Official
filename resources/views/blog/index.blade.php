@@ -44,8 +44,14 @@
                         <a href="{{ route('blog.show', $post->slug) }}"
                             class="text-decoration-none text-dark">
                             <div class="card h-100 shadow-sm">
-                                @if ($post->gambar_sampul)
-                                    <img src="{{ \Illuminate\Support\Facades\Storage::url($post->gambar_sampul) }}" class="card-img-top" alt="{{ $post->judul }}" style="object-fit: cover; height: 200px;">
+                                @php
+                                    // Halaman index hanya menampilkan foto sampul (gambar pertama),
+                                    // tidak berupa carousel. Jika tidak ada gambar sampul,
+                                    // pakai foto galeri pertama sebagai fallback.
+                                    $coverPath = $post->gambar_sampul ?: $post->images->first()?->path;
+                                @endphp
+                                @if ($coverPath)
+                                    <img src="{{ \Illuminate\Support\Facades\Storage::url($coverPath) }}" class="card-img-top" alt="{{ $post->judul }}" style="object-fit: cover; height: 200px;">
                                 @endif
                                 <div class="card-body">
                                     <h5 class="card-title">{{ $post->judul }}</h5>

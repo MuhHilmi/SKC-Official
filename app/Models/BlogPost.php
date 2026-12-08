@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Str;
 
 class BlogPost extends Model
@@ -57,6 +58,14 @@ class BlogPost extends Model
     public function categories(): BelongsToMany
     {
         return $this->belongsToMany(Category::class, 'blog_post_category');
+    }
+
+    /**
+     * Foto-foto tambahan (galeri) milik artikel, diurutkan sesuai kolom urutan.
+     */
+    public function images(): HasMany
+    {
+        return $this->hasMany(BlogPostImage::class)->orderBy('urutan');
     }
 
     public function scopePublished(Builder $query): Builder

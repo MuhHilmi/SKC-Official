@@ -21,8 +21,56 @@
                         @endforeach
                     @endif
                 </p>
-                @if ($post->gambar_sampul)
-                    <img src="{{ \Illuminate\Support\Facades\Storage::url($post->gambar_sampul) }}" alt="{{ $post->judul }}" class="img-fluid rounded mb-4">
+                @php
+                    // Gabungkan gambar sampul (jika ada) dengan foto galeri.
+                    // Gambar sampul diposisikan sebagai slide pertama.
+                    $postImages = collect();
+
+                    if ($post->gambar_sampul) {
+                        $postImages->push(\Illuminate\Support\Facades\Storage::url($post->gambar_sampul));
+                    }
+
+                    foreach ($post->images as $image) {
+                        $postImages->push(\Illuminate\Support\Facades\Storage::url($image->path));
+                    }
+                @endphp
+
+                @if ($postImages->count() > 1)
+                    {{-- Lebih dari satu foto: tampilkan sebagai carousel yang bisa digeser. --}}
+                    <div id="carouselBlog{{ $post->id }}"
+                        class="carousel slide carousel-fade border rounded mb-4 overflow-hidden">
+                        <div class="carousel-indicators">
+                            @foreach ($postImages as $index => $imageUrl)
+                                <button type="button" data-bs-target="#carouselBlog{{ $post->id }}"
+                                    data-bs-slide-to="{{ $index }}"
+                                    @class(['active' => $index === 0])
+                                    aria-label="Slide {{ $index + 1 }}"></button>
+                            @endforeach
+                        </div>
+                        <div class="carousel-inner">
+                            @foreach ($postImages as $index => $imageUrl)
+                                <div class="carousel-item @if ($index === 0) active @endif">
+                                    <img src="{{ $imageUrl }}" class="d-block w-100"
+                                        alt="{{ $post->judul }}"
+                                        style="height: 500px; object-fit: cover;">
+                                </div>
+                            @endforeach
+                        </div>
+                        <button class="carousel-control-prev" type="button"
+                            data-bs-target="#carouselBlog{{ $post->id }}" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Previous</span>
+                        </button>
+                        <button class="carousel-control-next" type="button"
+                            data-bs-target="#carouselBlog{{ $post->id }}" data-bs-slide="next">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Next</span>
+                        </button>
+                    </div>
+                @elseif ($postImages->count() === 1)
+                    {{-- Hanya satu foto: tampilkan statis tanpa kontrol slide. --}}
+                    <img src="{{ $postImages->first() }}" alt="{{ $post->judul }}"
+                        class="img-fluid rounded mb-4">
                 @endif
                 {{-- $post->konten berasal dari editor TinyMCE (admin-only, bukan input
                 pengunjung publik), jadi ditampilkan sebagai HTML. --}}
@@ -51,7 +99,7 @@
     </div>
 @endsection
 
-@push('scripts')
+@push('styles')
     {{-- Menyamakan tampilan hasil format (blockquote, list, dsb) dengan yang
     terlihat di editor TinyMCE saat admin menulis, supaya benar-benar WYSIWYG. --}}
     <style>

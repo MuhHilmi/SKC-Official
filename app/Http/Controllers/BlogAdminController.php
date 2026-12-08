@@ -32,6 +32,8 @@ class BlogAdminController extends Controller
             'judul' => ['required', 'string', 'max:255'],
             'konten' => ['required', 'string'],
             'gambar_sampul' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'galeri' => ['nullable', 'array'],
+            'galeri.*' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
             'status' => ['required', 'in:draft,published'],
             'kategori_ids' => ['nullable', 'array'],
             'kategori_ids.*' => ['integer', 'exists:categories,id'],
@@ -50,6 +52,15 @@ class BlogAdminController extends Controller
         }
 
         $post->save();
+
+        if ($request->hasFile('galeri')) {
+            foreach ($request->file('galeri') as $index => $file) {
+                $post->images()->create([
+                    'path' => $file->store('blog/galeri', 'public'),
+                    'urutan' => $index,
+                ]);
+            }
+        }
 
         $categoryIds = $validated['kategori_ids'] ?? [];
 
@@ -80,7 +91,7 @@ class BlogAdminController extends Controller
     public function edit(BlogPost $blogPost)
     {
         return view('dashboard.blog.edit', [
-            'post' => $blogPost->load('categories'),
+            'post' => $blogPost->load(['categories', 'images']),
             'categories' => Category::orderBy('nama')->get(),
         ]);
     }
@@ -92,6 +103,10 @@ class BlogAdminController extends Controller
             'konten' => ['required', 'string'],
             'gambar_sampul' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:2048'],
             'hapus_gambar_sampul' => ['nullable', 'boolean'],
+            'galeri' => ['nullable', 'array'],
+            'galeri.*' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'hapus_galeri' => ['nullable', 'array'],
+            'hapus_galeri.*' => ['integer', 'exists:blog_post_images,id'],
             'status' => ['required', 'in:draft,published'],
             'kategori_ids' => ['nullable', 'array'],
             'kategori_ids.*' => ['integer', 'exists:categories,id'],
@@ -123,6 +138,28 @@ class BlogAdminController extends Controller
 
         $blogPost->save();
 
+        if ($request->filled('hapus_galeri')) {
+            $imagesToDelete = $blogPost->images()
+                ->whereIn('id', $request->input('hapus_galeri'))
+                ->get();
+
+            foreach ($imagesToDelete as $image) {
+                Storage::disk('public')->delete($image->path);
+                $image->delete();
+            }
+        }
+
+        if ($request->hasFile('galeri')) {
+            $nextOrder = (int) ($blogPost->images()->reorder()->max('urutan') ?? -1) + 1;
+
+            foreach ($request->file('galeri') as $offset => $file) {
+                $blogPost->images()->create([
+                    'path' => $file->store('blog/galeri', 'public'),
+                    'urutan' => $nextOrder + $offset,
+                ]);
+            }
+        }
+
         $categoryIds = $validated['kategori_ids'] ?? [];
 
         if (!empty($validated['kategori_baru'])) {
@@ -153,6 +190,10 @@ class BlogAdminController extends Controller
     {
         if ($blogPost->gambar_sampul) {
             Storage::disk('public')->delete($blogPost->gambar_sampul);
+        }
+
+        foreach ($blogPost->images as $image) {
+            Storage::disk('public')->delete($image->path);
         }
 
         // Baris di tabel pivot blog_post_category ikut terhapus otomatis

@@ -36,6 +36,11 @@
                                     <small class="text-muted">Opsional. Maks 2MB, format JPG/PNG/WEBP.</small>
                                 </div>
                                 <div class="mb-3">
+                                    <label for="galeri" class="form-label">Galeri Foto</label>
+                                    <input type="file" name="galeri[]" id="galeri" class="form-control" accept="image/*" multiple>
+                                    <small class="text-muted">Opsional. Bisa pilih lebih dari satu foto. Maks 2MB per foto, format JPG/PNG/WEBP.</small>
+                                </div>
+                                <div class="mb-3">
                                     <label class="form-label">Kategori</label>
                                     @if ($categories->isNotEmpty())
                                         <div class="mb-2">
