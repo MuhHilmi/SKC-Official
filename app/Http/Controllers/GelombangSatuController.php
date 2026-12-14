@@ -10,9 +10,17 @@ class GelombangSatuController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $gelombangsatu = GelombangSatu::all();
+        $query = GelombangSatu::query();
+
+        $query->whereBetween('id', [
+            1,
+            117
+        ]);
+
+        $gelombangsatu = $query->get();
+
         return view('dashboard.2025.gelombangsatu', compact('gelombangsatu'));
     }
 
