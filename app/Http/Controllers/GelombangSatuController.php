@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\GelombangSatu;
+use App\Models\GelombangDua;
+use App\Models\GelombangTiga;
 use Illuminate\Http\Request;
 
 class GelombangSatuController extends Controller
@@ -12,16 +14,31 @@ class GelombangSatuController extends Controller
      */
     public function index(Request $request)
     {
-        $query = GelombangSatu::query();
-
-        $query->whereBetween('id', [
+        // Data Gelombang Satu dengan filter tanggal + urutan terbaru
+        $querySatu = GelombangSatu::query();
+        $querySatu->whereBetween('id', [
             1,
             117
         ]);
+        $gelombangsatu = $querySatu->get();
 
-        $gelombangsatu = $query->get();
+        // Data Gelombang Dua dengan filter tanggal + urutan terbaru (untuk view gabungan)
+        $queryDua = GelombangDua::query();
+        $queryDua->whereBetween('id', [
+            118,
+            232
+        ]);
+        $gelombangdua = $queryDua->get();
 
-        return view('dashboard.2025.gelombangsatu', compact('gelombangsatu'));
+        // Data Gelombang Tiga dengan filter tanggal + urutan terbaru (untuk view gabungan)
+        $queryTiga = GelombangTiga::query();
+        $queryTiga->whereBetween('id', [
+            233,
+            311
+        ]);
+        $gelombangtiga = $queryTiga->get();
+
+        return view('dashboard.2025.gelombangsatu', compact('gelombangsatu', 'gelombangdua', 'gelombangtiga'));
     }
 
     /**
