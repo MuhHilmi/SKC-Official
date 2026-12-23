@@ -1,0 +1,129 @@
+/*
+ * Animasi halaman SPMB. Muat SETELAH ppdb-landing.css.
+ * Semua aturan butuh class .anim (ditambahkan oleh ppdb-animasi.js),
+ * jadi tanpa JavaScript konten tetap tampil normal.
+ * Memakai translate/scale agar transform:rotate pada kartu stempel tidak tertimpa.
+ */
+
+/* ===== 1. Hero: muncul berurutan saat halaman dibuka ===== */
+.ppdb-landing.anim .ppdb-hero .ppdb-eyebrow { animation: ppdb-naik .6s ease-out .05s backwards; }
+.ppdb-landing.anim .ppdb-hero h1             { animation: ppdb-naik .7s ease-out .15s backwards; }
+.ppdb-landing.anim .ppdb-hero .ppdb-cta-row  { animation: ppdb-naik .6s ease-out .35s backwards; }
+
+/* Kartu ringkasan "dicap" ke halaman */
+.ppdb-landing.anim .ppdb-stamp {
+    animation: ppdb-cap .55s cubic-bezier(.2, .8, .3, 1) .6s backwards;
+}
+
+/* ===== 2. Garis detak jantung (EKG) di bawah "Siswa Baru" ===== */
+.ppdb-landing.anim .ppdb-hero h1 em {
+    display: inline-block;
+    position: relative;
+    padding-bottom: .3em;
+    text-decoration: none;
+}
+
+.ppdb-landing.anim .ppdb-hero h1 em::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: .38em;
+    background: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 30' preserveAspectRatio='none'%3E%3Cpath d='M0 20H105L115 14L124 20H138L148 2L160 29L170 20H190Q202 8 214 20H300' fill='none' stroke='black' stroke-width='2.5' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 30' preserveAspectRatio='none'%3E%3Cpath d='M0 20H105L115 14L124 20H138L148 2L160 29L170 20H190Q202 8 214 20H300' fill='none' stroke='black' stroke-width='2.5' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    animation: ppdb-ekg 3.2s linear .7s infinite backwards;
+}
+
+/* ===== 3. Muncul saat di-scroll ===== */
+.ppdb-landing.anim .anim-item:not(.is-in) { opacity: 0; }
+
+.ppdb-landing.anim .anim-item.is-in {
+    animation: ppdb-naik .6s ease-out var(--jeda, 0s) backwards;
+}
+
+/* Garis pemisah di bagian sambutan tergambar dari kiri */
+.ppdb-landing.anim .ppdb-garis { transform-origin: left; }
+.ppdb-landing.anim .ppdb-garis.is-in { animation: ppdb-tarik .9s ease-out .2s backwards; }
+
+/* ===== 4. Alur: garis terisi berurutan, Tahap 1 -> 2 -> 3 ===== */
+.ppdb-landing.anim .ppdb-step::after {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 12px;
+    right: 12px;
+    height: 3px;
+    background: var(--accent);
+    scale: 0 1;
+    transform-origin: left;
+    transition: scale .5s linear calc(var(--jeda, 0s) + .4s);
+}
+
+.ppdb-landing.anim .ppdb-step.is-in::after { scale: 1 1; }
+
+/* ===== 5. Respons terhadap aksi pengguna ===== */
+.ppdb-landing.anim .ppdb-jump a {
+    transition: background-color .2s, color .2s, border-color .2s;
+}
+
+/* Menu menandai bagian yang sedang dibaca */
+.ppdb-landing.anim .ppdb-jump a.is-aktif {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-fg) !important;
+}
+
+.ppdb-landing.anim .ppdb-btn:active,
+.ppdb-landing.anim .ppdb-copy:active { scale: .96; }
+
+.ppdb-landing.anim .ppdb-copy.is-tersalin { animation: ppdb-pop .35s ease-out; }
+
+/* ===== 6. Denyut tombol "Daftar Sekarang" di hero ===== */
+.ppdb-landing.anim .ppdb-hero .ppdb-btn-primary {
+    animation: ppdb-denyut 2.4s ease-out 1.5s infinite;
+}
+
+/* Berhenti saat kursor atau fokus keyboard ada di tombol */
+.ppdb-landing.anim .ppdb-hero .ppdb-btn-primary:hover,
+.ppdb-landing.anim .ppdb-hero .ppdb-btn-primary:focus-visible { animation: none; }
+
+/* ===== Keyframes ===== */
+@keyframes ppdb-naik  { from { opacity: 0; translate: 0 18px; } }
+@keyframes ppdb-cap   { from { opacity: 0; scale: 1.18; } 70% { opacity: 1; scale: .98; } }
+@keyframes ppdb-ekg {
+    0%       { clip-path: inset(0 100% 0 0); }  /* kosong */
+    40%, 60% { clip-path: inset(0 0 0 0); }     /* tergambar penuh, diam sebentar */
+    100%     { clip-path: inset(0 0 0 100%); }  /* terhapus dari kiri ke kanan */
+}
+@keyframes ppdb-tarik { from { scale: 0 1; } }
+@keyframes ppdb-denyut {
+    0%        { box-shadow: 0 0 0 0 rgba(255, 255, 255, .7); }
+    60%, 100% { box-shadow: 0 0 0 14px rgba(255, 255, 255, 0); }
+}
+@keyframes ppdb-pop   { 50% { scale: 1.12; } }
+
+/* ===== Label promo di kartu ringkasan (tampil walau tanpa JavaScript) ===== */
+.ppdb-landing .ppdb-promo {
+    margin-top: .9rem;
+    padding: .7rem .9rem;
+    background: #c4161c;
+    color: #fff;
+    border-radius: 8px;
+    outline: 2px dashed rgba(255, 255, 255, .85);
+    outline-offset: -6px;
+    text-align: center;
+}
+
+.ppdb-landing .ppdb-promo strong {
+    display: block;
+    font: 800 1.35rem/1.2 var(--display);
+}
+
+.ppdb-landing .ppdb-promo small {
+    display: block;
+    margin-top: .25rem;
+    font-size: .75rem;
+    line-height: 1.4;
+}

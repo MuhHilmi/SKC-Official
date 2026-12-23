@@ -4,6 +4,7 @@
 
 @push('styles')
     <link rel="stylesheet" href="{{ asset('css/ppdb-landing.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/ppdb-animasi.css') }}">
 @endpush
 
 @section('content')
@@ -35,6 +36,10 @@
                     </div>
                     <aside class="ppdb-stamp" aria-label="Ringkasan SPMB">
                         <span class="ppdb-stamp-no">SPMB / 2027-2028</span>
+                        <div class="ppdb-promo">
+                            <strong>Gratis biaya pendaftaran</strong>
+                            <small>Biaya psikotes dan tes kesehatan tetap berlaku</small>
+                        </div>
                         <dl>
                             <div>
                                 <dt>Pendaftaran dibuka</dt>
@@ -367,4 +372,5 @@
             });
         })();
     </script>
+    <script src="{{ asset('js/ppdb-animasi.js') }}"></script>
 @endsection
