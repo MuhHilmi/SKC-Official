@@ -10,9 +10,17 @@ class GelombangTigaController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $gelombangtiga = GelombangTiga::all();
+        $query = GelombangTiga::query();
+
+        $query->whereBetween('id', [
+            233,
+            311
+        ]);
+
+        $gelombangtiga = $query->get();
+
         return view('dashboard.2025.gelombangtiga', compact('gelombangtiga'));
     }
 

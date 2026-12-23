@@ -4,6 +4,7 @@
 
 @push('styles')
     <link rel="stylesheet" href="{{ asset('css/ppdb-landing.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/ppdb-animasi.css') }}">
 @endpush
 
 @section('content')
@@ -16,8 +17,8 @@
                     <div>
                         <p class="ppdb-eyebrow">SPMB Tahun Ajaran 2027/2028</p>
                         <h1>Pendaftaran <em>Siswa Baru</em></h1>
-                        <p class="ppdb-lead">
-                            Hallo, terima kasih atas minat Anda untuk mengenal SMK Kesehatan lebih dekat.
+                        {{-- <p class="ppdb-lead">
+                            Halo, terima kasih atas minat Anda untuk mengenal SMK Kesehatan lebih dekat.
                             Kami senang dapat berbagi informasi lebih jauh mengenai kami, program keahlian,
                             kegiatan pembelajaran, serta berbagai hal yang perlu Anda ketahui sebelum menjadi
                             bagian dari keluarga besar SMK Kesehatan Cianjur.
@@ -26,7 +27,7 @@
                             Halaman ini menjadi langkah awal untuk mengenal kami lebih dekat dan mendapatkan
                             informasi seputar proses penerimaan peserta didik baru tahun ajaran 2027/2028.
                             Selamat menjelajahi dan semoga menemukan pilihan pendidikan yang tepat!
-                        </p>
+                        </p> --}}
                         <div class="ppdb-cta-row">
                             <a class="ppdb-btn ppdb-btn-primary" href="{{ url('/informasi') }}">Daftar Sekarang</a>
                             <a class="ppdb-btn ppdb-btn-ghost" href="{{ asset('pic/Brosur_PPDB.png') }}" target="_blank"
@@ -35,6 +36,10 @@
                     </div>
                     <aside class="ppdb-stamp" aria-label="Ringkasan SPMB">
                         <span class="ppdb-stamp-no">SPMB / 2027-2028</span>
+                        <div class="ppdb-promo">
+                            <strong>Gratis biaya pendaftaran</strong>
+                            <small>Biaya psikotes dan tes kesehatan tetap berlaku</small>
+                        </div>
                         <dl>
                             <div>
                                 <dt>Pendaftaran dibuka</dt>
@@ -57,6 +62,41 @@
                 </div>
             </div>
         </header>
+
+        {{-- Sambutan Awal --}}
+        <section class="ppdb-first">
+            <div class="ppdb-shell">
+                <div class="ppdb-duo">
+                    <div class="ppdb-duo-text">
+                        <h3>Terima kasih untuk minat anda kepada SMK Kesehatan Cianjur</h3>
+                        <div class="ppdb-garis"></div>
+                        <p>
+                            Halo, terima kasih atas minat Anda untuk mengenal SMK Kesehatan lebih dekat.
+                            Kami senang dapat berbagi informasi lebih jauh mengenai kami, program keahlian,
+                            kegiatan pembelajaran, serta berbagai hal yang perlu Anda ketahui sebelum menjadi
+                            bagian dari keluarga besar SMK Kesehatan Cianjur.
+                        </p>
+                        <p>
+                            Halaman ini menjadi langkah awal untuk mengenal kami lebih dekat dan mendapatkan
+                            informasi seputar proses penerimaan peserta didik baru tahun ajaran 2027/2028.
+                            Selamat menjelajahi dan semoga menemukan pilihan pendidikan yang tepat!
+                        </p>
+                    </div>
+                    <div class="ppdb-duo-images">
+                        <img
+                            src="{{ asset('pic/LOGO_SKC.png') }}"
+                            alt="Kegiatan praktik siswa"
+                            loading="lazy"
+                        >
+                        <img
+                            src="{{ asset('pic/LOGO_SKC.png') }}"
+                            alt="Kegiatan laboratorium siswa"
+                            loading="lazy"
+                        >
+                    </div>
+                </div>
+            </div>
+        </section>
 
         {{-- Menu Navigasi --}}
         <nav class="ppdb-shell ppdb-jump" aria-label="Navigasi halaman SPMB">
@@ -332,4 +372,5 @@
             });
         })();
     </script>
+    <script src="{{ asset('js/ppdb-animasi.js') }}"></script>
 @endsection

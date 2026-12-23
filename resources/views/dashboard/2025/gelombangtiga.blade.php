@@ -12,7 +12,7 @@
                     <div class="card">
                         <!-- /.card-header -->
                         <div class="card-body">
-                            <h1>Daftar Siswa Gel 2</h1>
+                            <h1>Daftar Siswa Gel 3</h1>
                             <table id="example1" class="table table-bordered table-striped" style="white-space: nowrap;">
                                 <thead>
                                     <tr>

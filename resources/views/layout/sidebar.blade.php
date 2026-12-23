@@ -96,33 +96,6 @@
                     <!-- LEVEL 1: Tahun Ajar -->
                     <ul class="nav nav-treeview">
 
-                        <!-- Tahun Ajar 2024/2025 -->
-                        <li class="nav-item has-treeview">
-                            <a href="#" class="nav-link">
-                                <i class="far fa-circle nav-icon"></i>
-                                <p>
-                                    Tahun Ajar 2024/2025
-                                    <i class="right fas fa-angle-left"></i>
-                                </p>
-                            </a>
-
-                            <!-- LEVEL 2: Gelombang -->
-                            <ul class="nav nav-treeview">
-                                <li class="nav-item">
-                                    <a href="/dashboard/2024/gelombang1" class="nav-link">
-                                        <i class="far fa-dot-circle nav-icon"></i>
-                                        <p>Gelombang 1</p>
-                                    </a>
-                                </li>
-                                <li class="nav-item">
-                                    <a href="/dashboard/2024/gelombang2" class="nav-link">
-                                        <i class="far fa-dot-circle nav-icon"></i>
-                                        <p>Gelombang 2</p>
-                                    </a>
-                                </li>
-                            </ul>
-                        </li>
-
                         <!-- Tahun Ajar 2025/2026 -->
                         <li class="nav-item has-treeview">
                             <a href="#" class="nav-link">
@@ -154,6 +127,16 @@
                                     </a>
                                 </li>
                             </ul>
+                        </li>
+
+                        <!-- Recap Data Murid Baru -->
+                        <li class="nav-item">
+                            <a href="{{ route('dashboard.recap.taduaenam') }}" class="nav-link">
+                                <i class="far fa-circle nav-icon"></i>
+                                <p>
+                                    Tahun Ajar 2025/2026
+                                </p>
+                            </a>
                         </li>
 
                     </ul>

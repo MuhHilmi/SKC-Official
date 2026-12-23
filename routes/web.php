@@ -12,6 +12,7 @@ use App\Http\Controllers\{
     GelombangSatuController,
     GelombangDuaController,
     GelombangTigaController,
+    RecapDataController,
 };
 
 // ====================
@@ -78,6 +79,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
     // ====================
     Route::resource('gelombangtiga', GelombangTigaController::class)->except(['show']);
     Route::get('/dashboard/2025/gelombangtiga', [GelombangTigaController::class, 'index'])->name('dashboard.2025.gelombangtiga');
+
+    // ====================
+    // ROUTE RECAP DATA
+    // ====================
+    Route::get('/dashboard/recap/taduaenam', [RecapDataController::class, 'recapduaenam'])->name('dashboard.recap.taduaenam');
 
     // ====================
     // ROUTE Blog (Artikel)

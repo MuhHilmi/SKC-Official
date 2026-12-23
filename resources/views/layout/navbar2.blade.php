@@ -29,6 +29,14 @@
                 <li class="nav-item">
                     <a class="nav-link active" href="/error">Profil</a>
                 </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link active dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Jurusan</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#">Asisten Keperawatan</a></li>
+                        <li><a href="#">Farmasi</a></li>
+                        <li><a href="#">Teknologi Laboratorium Medik</a></li>
+                    </ul>
+                </li>
                 <li class="nav-item">
                     <a class="nav-link active" href="/informasi">Formulir PPDB</a>
                 </li>
